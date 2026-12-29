@@ -1,5 +1,7 @@
 # Network Design Summary: Secure & Scalable MikroTik RB5009
 
+> **Never built as v2.** This is the MikroTik-Only Design (August 2026), kept as history. See [design history](README.md) for what replaced it.
+
 This guide outlines the configuration of a **secure, high-performance VLAN architecture** on a MikroTik RB5009 router. The goal of this home lab setup is to **create a reasonable mirror of enterprise networking practices**, while acknowledging that certain enterprise-specific technologies such as **RADIUS authentication**, **native sinks**, and **tape libraries for backups** will not be used in this environment.
 
 ### Key Considerations:

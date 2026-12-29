@@ -1,5 +1,7 @@
 # Network Design V2: Simplified 10G Edge & Platform Engineering Lab
 
+> **Never built.** This is the Firewalla + UniFi Design (November 2026), kept as history. See [design history](README.md) for what replaced it and why.
+
 This document outlines a redesigned **secure, high-performance VLAN and switching architecture** replacing the previous MikroTik RB5009 and Wyse 5070 thin-client stack. The primary goal is to **minimize underlying switching and routing maintenance**—reserving the complexity budget for Kubernetes, GitOps, and platform engineering automation—while preserving **high-speed Jumbo Frame (MTU 9000) East-West storage and backup throughput**.
 
 > **Architectural Note (Design Evolution):** This design is currently a theoretical target state. Previously, MikroTik hardware served as an ideal hands-on platform for mastering core networking fundamentals. As my focus shifts toward Platform Engineering—introducing automated firewall policies, Infrastructure-as-Code (IaC), and GitOps pipelines—standardizing on a streamlined UniFi Layer 2 fabric is a deliberate trade-off to eliminate hardware quirks and reduce operational overhead. All of the routing and segmentation fundamentals gained on MikroTik will continue to be directly applied when configuring and automating the inline firewall VM (Firewalla, Sophos, or Palo Alto).
