@@ -1,5 +1,7 @@
 # Network Design Summary: Secure & Scalable MikroTik RB5009
 
+> **Updated since.** This is the original v1 design. The router did not fully enforce the isolation described here until I cleaned up its firewall on December 13, 2026 ([v1.1](../../../v1-to-v2-migration/v1.1-rb5009-firewall-cleanup.md)). OPNsense took over routing on December 27, 2026 ([v1.2](../../../v1-to-v2-migration/v1.2-opnsense-cutover.md)).
+
 This guide outlines the configuration of a **secure, high-performance VLAN architecture** on a MikroTik RB5009 router. The goal of this home lab setup is to **create a reasonable mirror of enterprise networking practices**, while acknowledging that certain enterprise-specific technologies such as **RADIUS authentication**, **native sinks**, and **tape libraries for backups** will not be used in this environment.
 
 ### Key Considerations:

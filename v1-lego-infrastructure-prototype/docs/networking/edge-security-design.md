@@ -1,5 +1,7 @@
 # Edge Security Design
 
+> **Never built.** I wrote this in June 2026 as an option. I went with OPNsense on hardware I already owned instead ([v1.2](../../../v1-to-v2-migration/v1.2-opnsense-cutover.md)).
+
 This repository documents the Edge-Security Design changes I would consider implementing if I decide to add a Intrustion Prevention System (IPS) and Intrution Detection System (IDS) into the existing environmnet. 
 
 Rather than replacing the original design, this document extends it by introducing a **Routed LAN with a Transit Network (No-NAT)** architecture that combines high-performance local routing on the MikroTik RB5009 with advanced edge security provided by Firewalla.

@@ -28,11 +28,11 @@ This custom block-rack allows the entire enterprise stack to scale dynamically, 
 
 ---
 
-# Project Status: Work in Progress
+# Project Status: Built, Being Replaced
 
-This repository documents the planning and design of my personal home lab project. It is currently a work in progress and includes design notes, hardware plans, and intended setup steps.
+Version 1 was always meant to be a prototype: a way to learn and to find out what I needed before spending more on Version 2. It did that job. I'm now replacing it in small steps, documented in [v1-to-v2-migration](../v1-to-v2-migration/README.md).
 
-Updates will be added as the lab is built, configured, and iterated on. Some documentation may become out of date over time.
+These pages describe Version 1 as I built it. Some details are out of date because the migration has started.
 
 ---
 

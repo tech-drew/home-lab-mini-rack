@@ -2,7 +2,7 @@
 
 ## Note on Storage
 
-This Proxmox cluster uses **network-attached storage (NAS)** for VM and container disks. Detailed information about the storage setup, including ZFS configuration, replication, and pool design, can be found in the [NAS Setup / Storage Documentation](./storage.md).
+This Proxmox cluster uses **network-attached storage (NAS)** for VM and container disks. Detailed information about the storage setup, including ZFS configuration, replication, and pool design, can be found in the [NAS Setup / Storage Documentation](../storage/nas-setup.md).
 
 ---
 
