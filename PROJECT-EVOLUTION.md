@@ -1,70 +1,94 @@
-# Version 1: Enterprise Homelab Prototype
+# Project Evolution
 
-## Overview
+This is my home lab. I built v1 as a prototype, drew up several designs for v2, and I am now moving to the one I chose. Today, December 28, 2026, the lab is at v1.2 and I am working on v1.3.
 
-Version 1 was designed as an affordable, low-power prototype with the goal of creating an enterprise-inspired infrastructure environment within the practical constraints of a home lab.
+## Home Lab v1: the prototype
 
-Rather than purchasing enterprise hardware upfront, the objective was to build a functional infrastructure using inexpensive hardware, gain operational experience, and identify the requirements needed to design a more capable platform.
+I started the repo on November 22, 2025. [Home Lab v1](v1-lego-infrastructure-prototype/README.md) was a MikroTik RB5009 router, a MikroTik cAP ax access point, four Dell Wyse 5070s (Intel J5005) in a Proxmox cluster, and two HP EliteDesk 800 G4 SFFs for TrueNAS and Proxmox Backup Server. The modem, router and Wyse nodes sat in a rack I built from Lego and Mega Bloks.
 
-The focus of Version 1 was to understand how enterprise infrastructure is planned, deployed, secured, and operated—not simply to build the largest cluster possible.
+It was always meant to be a prototype. You don't know what you don't know. My goals were to:
 
-## Objectives
+- Get a basic VLAN design set up
+- Run core services
+- Learn about hypervisors
+- Find my needs and gaps before spending significantly more money on v2
 
-The primary objectives for Version 1 were to:
+It taught me Proxmox clustering and high availability, network segmentation, iSCSI, SMB, centralized logging, monitoring and alerting, and backup and recovery.
 
-* Learn Proxmox virtualization and cluster management
-* Build a highly available virtualization environment
-* Design an enterprise-inspired network with segmentation
-* Implement centralized logging, monitoring, and alerting
-* Configure shared storage and backup strategies
-* Automate routine administration where appropriate
-* Evaluate the capabilities and limitations of the hardware
-* Define the requirements for the next iteration of the lab
+## Gaps v1 exposed
 
-## What Version 1 Achieved
+- **Speed.** The LAN was 1G. 10G would be a huge help.
+- **Firewall and visibility.** There was no dedicated firewall and little security visibility into systems. Firewall visibility was a known weakness.
+- **CPU.** The J5005 limited some workloads.
 
-The four-node cluster successfully provided an environment for learning enterprise infrastructure concepts, including:
+Security concerns are largely why none of my services face the internet.
 
-* Proxmox cluster administration
-* Hypervisor management
-* High availability
-* Network segmentation
-* ZFS storage
-* iSCSI
-* SMB file services
-* Remote VPN access
-* Centralized logging
-* NTP
-* Monitoring and alerting
-* Backup and recovery
+## MikroTik-Only Design (August 2026)
 
-The environment fulfilled its intended purpose by providing practical experience operating and maintaining a self-hosted infrastructure while remaining inexpensive to build and operate.
+[This design](v2-automated-infrastructure-foundation/docs/design-history/2026-08-mikrotik-only-design.md), published August 31, 2026, kept the v1 network and added a Staging VLAN (70) and an out-of-band VLAN (98). It was never built as v2.
 
-## Lessons Learned
+Before that, in June 2026, I had also [sketched putting a Firewalla in front of the RB5009](v1-lego-infrastructure-prototype/docs/networking/edge-security-design.md).
 
-Operating Version 1 clarified both the strengths of the design and the limitations imposed by the available hardware.
+## Firewalla + UniFi Design (November 2026)
 
-The cluster provided sufficient resources to explore virtualization, clustering, storage, networking, and enterprise infrastructure operations. However, expanding the environment into a platform engineering lab introduced new requirements.
+[This design](v2-automated-infrastructure-foundation/docs/design-history/2026-11-firewalla-unifi-design.md), published November 14, 2026 and revised November 17, 2026, used:
 
-Running Kubernetes on top of the virtualization platform would require significantly more compute capacity than the prototype hardware could reasonably provide. While it would have been technically possible to overcommit virtual resources, doing so would have reduced the realism and reliability of the environment.
+- Firewalla as a VM on a Proxmox edge host
+- UniFi switches and access points
+- A six-node Proxmox cluster running Kubernetes VMs
 
-Because the long-term goal is to emulate enterprise infrastructure within the practical limits of a home lab, Version 2 was designed to provide dedicated resources for both the virtualization layer and a highly available Kubernetes environment.
+My complexity budget was a real concern. I wanted simpler networking so I could spend my effort on Kubernetes and automation. It was never built.
 
-## Requirements Identified for Version 2
+## OPNsense + MikroTik Design (December 2026)
 
-Experience gained from Version 1 established the design goals for the next iteration:
+This is the actual v2, designed December 10, 2026 and revised December 26 and 28, 2026. I dropped Firewalla and UniFi for two reasons:
 
-* Increase compute capacity to support additional workloads
-* Build a six-node Proxmox cluster as the infrastructure foundation
-* Deploy a highly available Kubernetes cluster with three control-plane nodes and three worker nodes
-* Automate infrastructure provisioning using Terraform
-* Automate configuration management using Ansible
-* Reduce manual configuration through Infrastructure as Code
-* Improve repeatability and consistency across the environment
-* Create the infrastructure foundation for an Internal Developer Platform
+- **Cost.** OPNsense is free, and I already owned the MikroTik gear and the Lenovo M90q machines. The November design needed new UniFi switches and access points and a Firewalla subscription.
+- **AI advancements.** AI has reached the point where a good chunk of the complexity can be offloaded to it to assist with problem solving, so complexity mattered less.
 
-## Evolution
+The cluster changed too. Six Proxmox nodes running Kubernetes VMs became three bare-metal Talos nodes that I can wipe and rebuild, with supporting services kept outside the cluster on one server, infra01.
 
-Version 1 demonstrated how an enterprise-inspired infrastructure could be designed and operated using affordable hardware.
+The November design offered two things my current one doesn't: Wi-Fi roaming across several access points, and a polished phone app. I have one access point, so roaming does not matter today.
 
-Version 2 builds upon those lessons by shifting the focus from infrastructure experimentation to infrastructure automation and platform engineering. The result is a repeatable, automated environment that serves as the foundation for an Internal Developer Platform, where developers can deploy and manage applications through standardized, self-service workflows.
+See the [v2 overview](v2-automated-infrastructure-foundation/README.md) and [network design](v2-automated-infrastructure-foundation/docs/networking/network-design.md).
+
+## The v1.x migration
+
+I am [moving from v1 to v2 in steps](v1-to-v2-migration/README.md).
+
+| Version | Milestone | Status |
+|---|---|---|
+| v1.1 | [RB5009 firewall cleanup](v1-to-v2-migration/v1.1-rb5009-firewall-cleanup.md) | Done 2026-12-13 |
+| v1.2 | [OPNsense cutover](v1-to-v2-migration/v1.2-opnsense-cutover.md) | Done 2026-12-27, remaining tests passed 2026-12-28 |
+| v1.3 | [infra01 replaces the Wyse cluster](v1-to-v2-migration/v1.3-infra01.md) | In progress |
+
+**v1.1.** I compared the router's exported config with my own v1 design and found the router did not enforce what I had documented. For example, Guest and IoT could reach the Servers and Management VLANs. I added default deny between VLANs and to the router.
+
+**v1.2.** A dedicated OPNsense firewall took over routing, firewall rules, DHCP, DNS and intrusion prevention. The RB5009 became a Layer 2 switch and Wi-Fi controller.
+
+**v1.3, where I am now.** infra01, a Lenovo M90q running Proxmox VE, came online December 28, 2026. No services have moved yet. I moved this step ahead of the 10G switch because it needs no purchase and retires devices sooner. The trade-off is losing Proxmox high availability: if infra01 fails, I will restore from Proxmox Backup Server.
+
+## How I used AI
+
+I created the high-level design and had monitored AI sessions (Claude) do the legwork.
+
+## What's next
+
+First I will finish v1.3: check the backups with a test restore, then move guests one at a time.
+
+| Version | Plan |
+|---|---|
+| v1.4 | Add a MikroTik CRS309 10G switch (not bought yet) |
+| v1.5 | Move backups and TrueNAS to 10G |
+| v2.0 | Three M90q nodes running a Talos Kubernetes cluster, and Terraform for the firewall and switches |
+
+Not tied to a version: 90 days of logs in Loki, clean shutdown from the UPSes, automated updates with Ansible, a backup for the TrueNAS file share, off-site backup, a second firewall, IPv6 and a proper 19-inch rack.
+
+## Long-term goal
+
+My current goal is platform engineering. I want to learn the skills for it so I can eventually build an Internal Developer Platform in this home lab. v2 is the groundwork, because it focuses on Kubernetes and automation.
+
+> [!IMPORTANT]
+> ## These goals are subject to change
+>
+> AI is eliminating a lot of the jobs in this field, and I may need to pivot in the future. If that happens, this design will change with it.
