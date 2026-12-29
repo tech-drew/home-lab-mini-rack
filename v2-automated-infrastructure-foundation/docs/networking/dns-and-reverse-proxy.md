@@ -1,4 +1,7 @@
 ## Homelab DNS and Reverse Proxy Architecture Guide
+
+> **Being replaced.** This guide describes the v1 setup, where Technitium answered DNS. Since December 27, 2026, OPNsense answers all internal names and Technitium is being retired. The reverse proxy part still applies. See the [v1.2 cutover](../../../v1-to-v2-migration/v1.2-opnsense-cutover.md).
+
 This document explains how to set up an enterprise-grade internal routing system using wildcard subdomains. This method allows you to access all your services via friendly names (e.g., dns.homelab.lan, vault.homelab.lan) without ever modifying the internal configurations or environment variables of your individual application containers.
 ## Infrastructure Overview
 

@@ -1,126 +1,58 @@
 # Version 2: Automated Infrastructure Foundation
 
-## Overview
+v2 follows the OPNsense + MikroTik Design (December 2026): a dedicated OPNsense firewall, MikroTik switching and, later, a three-node Talos Kubernetes cluster. I'm building it in steps from v1. The lab is at **v1.2** and I'm working on **v1.3**. v2.0 is not done.
 
-Version 2 builds upon the lessons learned from Version 1 by shifting the focus from infrastructure experimentation to infrastructure automation, platform engineering, and repeatable operations.
+## Goals
 
-Where Version 1 demonstrated enterprise infrastructure concepts using affordable hardware, Version 2 is designed to create an automated, enterprise-inspired Home Lab that serves as the foundation for an Internal Developer Platform (IDP).
+v2 focuses on Kubernetes and automation. My current goal is platform engineering. Long term, I want to learn the skills for it so I can eventually build an Internal Developer Platform in this home lab.
 
-The objective is no longer simply to deploy infrastructure manually, but to provision, configure, and manage the environment using Infrastructure as Code (IaC) and modern platform engineering practices.
+> [!IMPORTANT]
+> ## These goals are subject to change
+>
+> AI is eliminating a lot of the jobs in this field, and I may need to pivot in the future. If that happens, this design will change with it.
 
-> **Project Status:** Version 2 is currently under active development. Progress is primarily limited by available funding, as the target architecture requires equipment that is not yet owned.
+## Why v2
 
----
+v1 was always meant to be a prototype: you don't know what you don't know. It showed me three gaps:
 
-# High-Level Architecture
+1. 1G networking. 10G would be a big help inside the LAN.
+2. No dedicated firewall and little security visibility.
+3. The Wyse CPUs (Intel J5005) were a limit for some workloads.
 
-The following diagrams illustrate the current architectural vision for Version 2. They are intended to communicate the overall design and relationships between infrastructure components.
+## What changed from the original idea
 
-As development continues, the architecture, hardware selection, networking, and deployment strategy may evolve based on lessons learned, funding, and changing project requirements. These diagrams should be considered **high-level conceptual designs**, not final implementation diagrams.
+I first described v2 as a six-node Proxmox cluster and a foundation for an Internal Developer Platform. Here is what changed:
 
-## Infrastructure Architecture
+| Original idea | Now |
+|---|---|
+| Six-node Proxmox cluster | Three bare-metal Talos nodes that can be wiped and rebuilt |
+| Internal Developer Platform as part of v2 | A long-term goal, after v2.0 |
+| Terraform and Ansible for everything | Terraform for the firewall and switches in v2.0. Ansible for automated updates is a future improvement |
+| Waiting on funding for new equipment | Mostly hardware I already own, built in steps |
 
-<img width="1024" height="559" alt="HomeLabV2" src="https://github.com/user-attachments/assets/41ecc83e-cf1b-41b2-b1bc-4c2f2d0eecd0" />
+The [design history](docs/design-history/README.md) explains why the network and cluster changed.
 
----
+## Why Talos
 
-## Example Rack Layout
+I chose Talos based on what I know today and what I want to learn. It is managed entirely through configuration files, which fits my focus on Kubernetes and automation. I may change my mind as I learn more, as I did with the earlier designs.
 
-The following rack diagram illustrates the intended physical organization of the Home Lab. It represents a planning reference rather than a finalized rack layout.
+## Path to v2.0
 
-<img width="974" height="1024" alt="HomeLabV2Rack" src="https://github.com/user-attachments/assets/9326d382-82f5-43f1-935b-49cb2f34ded0" />
+| Version | Milestone | Status |
+|---|---|---|
+| v1.0 | Lego rack prototype | Done |
+| v1.1 | RB5009 firewall cleanup | Done 2026-12-13 |
+| v1.2 | OPNsense cutover | Done 2026-12-27, remaining tests passed 2026-12-28 |
+| v1.3 | infra01 replaces the Wyse cluster | In progress. infra01 online 2026-12-28, no services moved yet |
+| v1.4 | CRS309 10G switch | Planned. Switch not bought |
+| v1.5 | Backups and TrueNAS on 10G | Planned |
+| v2.0 | Talos Kubernetes cluster, Terraform for the firewall and switches | Planned |
 
----
+## Documentation
 
-# Objectives
-
-The primary objectives for Version 2 are to:
-
-- Build a scalable enterprise-like infrastructure platform
-- Deploy a six-node Proxmox cluster as the virtualization foundation
-- Provision infrastructure using Terraform
-- Configure systems using Ansible
-- Eliminate manual configuration wherever possible
-- Build a highly available Kubernetes platform
-- Develop an Internal Developer Platform (IDP)
-- Standardize application deployment through GitOps workflows
-- Improve observability, security, and operational consistency
-- Create a repeatable environment that mirrors modern enterprise infrastructure
-
----
-
-# Planned Architecture
-
-Version 2 expands the Home Lab into multiple infrastructure layers.
-
-## Infrastructure Layer
-
-- Six-node Proxmox cluster
-- High availability
-- Shared storage
-- Enterprise-like networking
-- Infrastructure monitoring
-- Centralized logging
-- Automated backups
-
-## Automation Layer
-
-Infrastructure provisioning and lifecycle management will be fully automated using:
-
-- Terraform
-- Ansible
-- Git-based Infrastructure as Code
-
-Manual configuration will be minimized to improve consistency, repeatability, and disaster recovery.
-
-## Platform Layer
-
-A dedicated Kubernetes environment will provide the foundation for platform engineering.
-
-Planned capabilities include:
-
-- Highly available Kubernetes control plane
-- Dedicated worker nodes
-- GitOps deployments
-- Secrets management
-- Ingress management
-- Certificate automation
-- Platform monitoring
-- Application observability
-
----
-
-# Design Goals
-
-Version 2 is designed around several key principles:
-
-- Automation first
-- Infrastructure as Code
-- Repeatability
-- High availability
-- Security by default
-- Enterprise-like operational practices
-- Platform engineering over manual administration
-
----
-
-# Expected Outcomes
-
-Upon completion, Version 2 will provide:
-
-- A fully automated enterprise-like Home Lab
-- Repeatable infrastructure deployments
-- Automated configuration management
-- A production-style Kubernetes platform
-- A foundation for an Internal Developer Platform
-- A realistic environment for learning modern infrastructure engineering practices
-
----
-
-# Relationship to Version 1
-
-Version 1 established the infrastructure foundation and identified the limitations of running increasingly complex workloads on low-power hardware.
-
-Version 2 addresses those limitations by introducing additional compute capacity, enterprise-like automation, Infrastructure as Code, and a dedicated Kubernetes platform. Rather than focusing on learning individual technologies, Version 2 focuses on integrating those technologies into a cohesive, automated platform that reflects modern enterprise operations.
-
-Together, the two versions document the evolution of the Home Lab from a learning-focused infrastructure prototype to an automated platform engineering environment.
+- [Network design](docs/networking/network-design.md): the v2.0 target, with what is live today
+- [Design history](docs/design-history/README.md): the two designs I didn't build
+- [v1 to v2 migration](../v1-to-v2-migration/README.md): each step, test results and lessons
+- [Vaultwarden organization schema](docs/vaultwarden/org-schema.md)
+- [Vaultwarden naming schema](docs/vaultwarden/naming-schema.md)
+- [DNS and reverse proxy](docs/networking/dns-and-reverse-proxy.md): describes the v1 Technitium setup
