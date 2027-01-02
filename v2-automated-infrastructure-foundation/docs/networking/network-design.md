@@ -1,10 +1,10 @@
 # v2 network design: OPNsense + MikroTik
 
-This is the OPNsense + MikroTik Design (December 2026), the v2.0 target for my home lab. I designed it on December 10, 2026 and revised it on December 26 and 28.
+This is the OPNsense + MikroTik Design (December 2026), the v2.0 target for my home lab. I designed it on December 10, 2026 and revised it on December 26 and 28. The live status was updated on January 2, 2027.
 
 The lab is at v1.2 and I'm working on v1.3.
 
-| Live today (2026-12-28) | Still planned |
+| Live today (2027-01-02) | Still planned |
 |---|---|
 | OPNsense firewall (fw01) doing all routing | CRS309 10G switch (not bought) |
 | RB5009 as Layer 2 switch and Wi-Fi controller | Moving services to infra01 |
@@ -65,6 +65,7 @@ fw01 runs OPNsense 26.7 on bare metal, with ZFS on one drive. It handles:
 - Time
 - Intrusion prevention (Suricata)
 - Per-device traffic visibility (ntopng)
+- Logs and Suricata alerts sent to Loki, with a Grafana dashboard
 
 The RB5009 does no routing. Its old routing settings are disabled, not deleted, so I can go back. I have not tested that rollback.
 
@@ -101,7 +102,7 @@ Today the rules are set up through the OPNsense web interface with imported rule
 
 ## DNS and domains
 
-fw01 answers all internal names. Technitium, the v1 DNS server, is being retired. The [v1 DNS and reverse proxy guide](dns-and-reverse-proxy.md) describes the old setup.
+fw01 answers all internal names. On Trusted, Guest, IoT and Staging, lookups to outside DNS servers are redirected to fw01 and DNS over TLS is blocked. Technitium, the v1 DNS server, is stopped and will be removed. The [v1 DNS and reverse proxy guide](dns-and-reverse-proxy.md) describes the old setup.
 
 | Domain | Use |
 |---|---|
@@ -139,7 +140,7 @@ v2.0 is done when I can wipe one node and rebuild it without losing data, and th
 
 Future improvements, not tied to a version:
 
-- 90 days of logs in Loki
+- 90 days of logs in Loki (30 today)
 - Clean shutdown from the UPSes
 - Automated updates with Ansible
 - Backup for the TrueNAS file share

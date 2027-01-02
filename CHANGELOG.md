@@ -2,6 +2,13 @@
 
 Completed versions and design milestones, newest first. Planned work is in the [migration overview](v1-to-v2-migration/README.md).
 
+## 2027-01-02: v1.2 follow-up (visibility and Wi-Fi)
+
+- Sent [firewall and Suricata logs to Loki](v1-to-v2-migration/v1.2-opnsense-cutover.md#follow-up-january-2027) and built a Grafana dashboard for them.
+- Redirected outside DNS lookups to fw01 and blocked DNS over TLS, so devices can't easily skip the ad blocker.
+- Put both Wi-Fi bands under one name, with steering toward 5 GHz.
+- Found that the firewall was blocking Proxmox certificate renewals. Allowed only what renewal needs.
+
 ## 2026-12-28: v1.3 started (infra01)
 
 - Installed Proxmox VE 9.3.1 on [infra01](v1-to-v2-migration/v1.3-infra01.md) and brought it online. No services moved yet.

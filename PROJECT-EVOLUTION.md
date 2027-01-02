@@ -1,6 +1,6 @@
 # Project Evolution
 
-This is my home lab. I built v1 as a prototype, drew up several designs for v2, and I am now moving to the one I chose. Today, December 28, 2026, the lab is at v1.2 and I am working on v1.3.
+This is my home lab. I built v1 as a prototype, drew up several designs for v2, and I am now moving to the one I chose. Today, January 2, 2027, the lab is at v1.2 and I am working on v1.3.
 
 ## Home Lab v1: the prototype
 
@@ -64,7 +64,7 @@ I am [moving from v1 to v2 in steps](v1-to-v2-migration/README.md).
 
 **v1.1.** I compared the router's exported config with my own v1 design and found the router did not enforce what I had documented. For example, Guest and IoT could reach the Servers and Management VLANs. I added default deny between VLANs and to the router.
 
-**v1.2.** A dedicated OPNsense firewall took over routing, firewall rules, DHCP, DNS and intrusion prevention. The RB5009 became a Layer 2 switch and Wi-Fi controller.
+**v1.2.** A dedicated OPNsense firewall took over routing, firewall rules, DHCP, DNS and intrusion prevention. The RB5009 became a Layer 2 switch and Wi-Fi controller. In early January 2027 I [followed up](v1-to-v2-migration/v1.2-opnsense-cutover.md#follow-up-january-2027) with central firewall logs, a dashboard and a block on ways around my DNS.
 
 **v1.3, where I am now.** infra01, a Lenovo M90q running Proxmox VE, came online December 28, 2026. No services have moved yet. I moved this step ahead of the 10G switch because it needs no purchase and retires devices sooner. The trade-off is losing Proxmox high availability: if infra01 fails, I will restore from Proxmox Backup Server.
 
@@ -82,7 +82,7 @@ First I will finish v1.3: check the backups with a test restore, then move guest
 | v1.5 | Move backups and TrueNAS to 10G |
 | v2.0 | Three M90q nodes running a Talos Kubernetes cluster, and Terraform for the firewall and switches |
 
-Not tied to a version: 90 days of logs in Loki, clean shutdown from the UPSes, automated updates with Ansible, a backup for the TrueNAS file share, off-site backup, a second firewall, IPv6 and a proper 19-inch rack.
+Not tied to a version: 90 days of logs in Loki (30 today), clean shutdown from the UPSes, automated updates with Ansible, a backup for the TrueNAS file share, off-site backup, a second firewall, IPv6 and a proper 19-inch rack.
 
 ## Long-term goal
 

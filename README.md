@@ -4,7 +4,7 @@ This is my home lab, built to learn infrastructure by running it. It started as 
 
 ## Current state
 
-As of December 28, 2026, the lab is at v1.2: an OPNsense firewall handles routing, security and DNS, and the MikroTik RB5009 is now a switch and Wi-Fi controller. I am working on v1.3, where one server (infra01) is online and will replace my four-node thin client cluster, but no services have moved yet.
+As of January 2, 2027, the lab is at v1.2: an OPNsense firewall handles routing, security and DNS, and the MikroTik RB5009 is now a switch and Wi-Fi controller. Firewall and intrusion prevention logs now go to Loki, with a Grafana dashboard. I am working on v1.3, where one server (infra01) is online and will replace my four-node thin client cluster, but no services have moved yet.
 
 ![My home lab: a Lego rack with the firewall, switch and four Wyse nodes, with infra01 on top of two HP EliteDesks and a UPS on the right](v1-to-v2-migration/images/infra01-on-elitedesks.jpg)
 
@@ -36,9 +36,9 @@ v2 focuses on Kubernetes and automation. My long-term goal is to learn the skill
 - **Network design:** VLAN segmentation with default deny between VLANs
 - **Firewalls:** auditing a router config against my design, then moving to OPNsense with intrusion prevention
 - **Migration:** building on the bench first, then cutting over and testing
-- **Troubleshooting:** spanning tree, SFP link speed, DHCP and DNS problems
+- **Troubleshooting:** spanning tree, SFP link speed, DHCP, DNS and certificate renewal problems
 - **Virtualization and storage:** Proxmox VE, TrueNAS, Proxmox Backup Server, iSCSI, SMB
-- **Monitoring:** centralized logging, Uptime Kuma with Telegram alerts
+- **Monitoring:** centralized logging with Loki and Grafana, a firewall dashboard, Uptime Kuma with Telegram alerts
 
 ## How I used AI
 

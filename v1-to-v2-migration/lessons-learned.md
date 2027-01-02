@@ -9,7 +9,7 @@ My goals for v1 were a basic VLAN design, core services and hands-on time with h
 | Gap | What it meant | Where it stands |
 |---|---|---|
 | 1G network | 10G would be a huge help within the LAN | Only the fw01 to RB5009 link is 10G. More is planned in v1.4 and v1.5 |
-| No dedicated firewall, little security visibility | Firewall visibility was a known weakness | Addressed in v1.2 with OPNsense, Suricata and ntopng |
+| No dedicated firewall, little security visibility | Firewall visibility was a known weakness | Addressed in v1.2 with OPNsense, Suricata and ntopng. Since January 2027, firewall logs go to Loki with a Grafana dashboard |
 | J5005 CPU | Limited some workloads | infra01 has faster cores; services have not moved yet |
 
 Security concerns are largely why none of my services are internet-facing.
@@ -32,6 +32,12 @@ Comparing the exported router config with my own v1 design showed gaps. There wa
 The last one only showed up because DNS reporting was new.
 
 Details are in the [v1.2 cutover page](v1.2-opnsense-cutover.md).
+
+## Default deny also blocks maintenance
+
+In January 2027 I found that one Proxmox node's certificate had expired. Its daily renewal had been failing since November, before the cutover. I don't know what caused the first failures, but fw01 was blocking it too, because the nodes have no internet access. I added a narrow rule that allows only what renewal needs.
+
+The firewall did its job. What I was missing was an alert for a job that fails quietly.
 
 ## Working with AI
 
